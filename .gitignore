@@ -1,0 +1,17 @@
+# Unused template demo files
+Doc/
+*.php
+about.html
+blog.html
+blog_details.html
+contact.html
+elements.html
+main.html
+portfolio.html
+portfolio_details.html
+services.html
+index_original_template.html
+readme.txt
+assets/img/*
+!assets/img/profile/
+!assets/img/favicon.ico
