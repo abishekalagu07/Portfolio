@@ -381,8 +381,13 @@
                         </div>
                     </div>
                     <div class="col-xl-5 col-lg-5">
-                        <!-- No backend on a static site: the form opens the visitor's mail app. -->
-                        <form action="mailto:abishekalagu07@gmail.com" method="post" enctype="text/plain" class="contact-wrapper">
+                        <!-- FormSubmit.co delivers submissions to the inbox below (static site, no backend). -->
+                        <form action="https://formsubmit.co/abishekalagu07@gmail.com" method="POST" class="contact-wrapper">
+                            <input type="hidden" name="_subject" value="New message from your portfolio website">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_next" value="https://abishekalagu07.github.io/Portfolio/?sent=1#contact">
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                            <p id="form-sent" class="form-sent" hidden><i class="fas fa-check-circle"></i> Thanks! Your message has been sent. I'll get back to you soon.</p>
                             <input type="text" name="name" placeholder="Full Name" required>
                             <input type="email" name="email" placeholder="Email Address" required>
                             <textarea name="message" placeholder="Your Message" required></textarea>
@@ -441,6 +446,8 @@
     <script>
         // Close the mobile menu after tapping a section link.
         $(document).on('click', '.slicknav_nav a', function () { $('ul#navigation').slicknav('close'); });
+        // FormSubmit redirects back with ?sent=1 after a successful submission.
+        if (new URLSearchParams(location.search).has('sent')) document.getElementById('form-sent').hidden = false;
     </script>
 </body>
 </html>
